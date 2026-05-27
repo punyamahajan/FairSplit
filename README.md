@@ -486,3 +486,4 @@ Configure n8n workflows at http://localhost:5678 to send:
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | Frontend origins |
 | `N8N_WEBHOOK_BASE_URL` | `http://n8n:5678/webhook` | n8n webhook base |
 | `N8N_WEBHOOK_SECRET` | (required) | Shared secret for n8n |
+"# FairSplit" 
