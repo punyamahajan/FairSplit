@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — FairSplit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style> body { font-family: 'Inter', sans-serif; } </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<!-- ─── Layout ──────────────────────────────────────────────────────────── -->
+<div class="flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-64 bg-white border-r border-gray-100 flex flex-col z-40 transition-transform">
+    <!-- Logo -->
+    <div class="p-5 border-b border-gray-100">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-gradient-to-br from-violet-600 to-purple-700 rounded-xl flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <span class="font-bold text-gray-900 text-lg">FairSplit</span>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      <a href="dashboard.html" data-nav class="sidebar-link active">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </a>
+      <a href="groups.html" data-nav class="sidebar-link">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Groups
+      </a>
+      <a href="expenses.html" data-nav class="sidebar-link">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Expenses
+      </a>
+      <a href="settlements.html" data-nav class="sidebar-link">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        Settlements
+      </a>
+    </nav>
+
+    <!-- User -->
+    <div class="p-3 border-t border-gray-100">
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+        <div id="sidebar-user-avatar" class="w-9 h-9 bg-violet-500 rounded-full flex items-center justify-center text-sm font-semibold text-white shrink-0">?</div>
+        <div class="flex-1 min-w-0">
+          <p id="sidebar-user-name"  class="text-sm font-medium text-gray-900 truncate">Loading…</p>
+          <p id="sidebar-user-email" class="text-xs text-gray-400 truncate"></p>
+        </div>
+        <button data-logout title="Logout" class="text-gray-300 hover:text-red-400 transition-colors p-1 rounded">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div id="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open')"
+    class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
+
+  <!-- Main -->
+  <main class="flex-1 overflow-y-auto">
+    <!-- Top bar -->
+    <header class="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+      <div class="flex items-center gap-3">
+        <button onclick="document.getElementById('sidebar').classList.toggle('open')"
+          class="md:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <h1 id="greeting" class="text-lg font-bold text-gray-900">Good morning 👋</h1>
+          <p class="text-xs text-gray-400">Here's your financial overview</p>
+        </div>
+      </div>
+      <button onclick="openModal('create-group-modal')"
+        class="btn-primary text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        New Group
+      </button>
+    </header>
+
+    <div class="p-6 max-w-6xl mx-auto">
+
+      <!-- Stats row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="stat-card col-span-1">
+          <p class="text-xs text-gray-400 font-medium uppercase tracking-wide mb-2">Groups</p>
+          <p id="stat-groups" class="text-2xl font-bold text-gray-900">—</p>
+          <p class="text-xs text-gray-400 mt-1">Active groups</p>
+        </div>
+        <div class="stat-card col-span-1">
+          <p class="text-xs text-gray-400 font-medium uppercase tracking-wide mb-2">Owed to You</p>
+          <p id="stat-owed" class="text-2xl font-bold text-emerald-600">—</p>
+          <p class="text-xs text-gray-400 mt-1">Across all groups</p>
+        </div>
+        <div class="stat-card col-span-1">
+          <p class="text-xs text-gray-400 font-medium uppercase tracking-wide mb-2">You Owe</p>
+          <p id="stat-owing" class="text-2xl font-bold text-red-500">—</p>
+          <p class="text-xs text-gray-400 mt-1">Across all groups</p>
+        </div>
+        <div class="stat-card col-span-1">
+          <p class="text-xs text-gray-400 font-medium uppercase tracking-wide mb-2">Net Balance</p>
+          <p id="stat-net" class="text-2xl font-bold text-gray-900">—</p>
+          <p id="stat-net-label" class="text-xs text-gray-400 mt-1">Overall position</p>
+        </div>
+      </div>
+
+      <!-- Two columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Recent Groups -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-semibold text-gray-900">Recent Groups</h2>
+            <a href="groups.html" class="text-xs text-violet-600 hover:text-violet-800 font-medium transition-colors">View all →</a>
+          </div>
+          <div id="recent-groups"></div>
+        </div>
+
+        <!-- Recent Expenses -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-semibold text-gray-900">Recent Expenses</h2>
+            <a href="groups.html" class="text-xs text-violet-600 hover:text-violet-800 font-medium transition-colors">View all →</a>
+          </div>
+          <div id="recent-expenses"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ─── Create Group Modal ────────────────────────────────────────────────── -->
+<div id="create-group-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+  <div class="modal-box bg-white rounded-2xl shadow-2xl w-full max-w-md">
+    <div class="flex items-center justify-between p-6 border-b border-gray-100">
+      <h3 class="font-semibold text-gray-900 text-lg">Create New Group</h3>
+      <button onclick="closeModal('create-group-modal')" class="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-lg hover:bg-gray-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="create-group-form" class="p-6 space-y-4">
+      <div>
+        <label class="form-label">Group Name *</label>
+        <input name="name" required class="form-input" placeholder="Thailand Trip 2025"/>
+      </div>
+      <div>
+        <label class="form-label">Category</label>
+        <select name="category" class="form-input">
+          <option value="other">Other</option>
+          <option value="trip">Trip / Travel</option>
+          <option value="home">Home / Household</option>
+          <option value="food">Food & Dining</option>
+          <option value="work">Work</option>
+          <option value="event">Event</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Description</label>
+        <textarea name="description" rows="2" class="form-input resize-none" placeholder="Optional description…"></textarea>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="closeModal('create-group-modal')" class="btn-secondary flex-1">Cancel</button>
+        <button type="submit" class="btn-primary flex-1 justify-center">Create Group</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/groups.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expenses — FairSplit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style> body { font-family: 'Inter', sans-serif; } </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<div class="flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-64 bg-white border-r border-gray-100 flex flex-col z-40">
+    <div class="p-5 border-b border-gray-100">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-gradient-to-br from-violet-600 to-purple-700 rounded-xl flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <span class="font-bold text-gray-900 text-lg">FairSplit</span>
+      </div>
+    </div>
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      <a href="dashboard.html" data-nav class="sidebar-link"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+      <a href="groups.html"   data-nav class="sidebar-link"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Groups</a>
+      <a href="expenses.html" data-nav class="sidebar-link active"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>Expenses</a>
+      <a href="settlements.html" data-nav class="sidebar-link"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>Settlements</a>
+    </nav>
+    <div class="p-3 border-t border-gray-100">
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-50">
+        <div id="sidebar-user-avatar" class="w-9 h-9 bg-violet-500 rounded-full flex items-center justify-center text-sm font-semibold text-white shrink-0">?</div>
+        <div class="flex-1 min-w-0">
+          <p id="sidebar-user-name"  class="text-sm font-medium text-gray-900 truncate">Loading…</p>
+          <p id="sidebar-user-email" class="text-xs text-gray-400 truncate"></p>
+        </div>
+        <button data-logout class="text-gray-300 hover:text-red-400 transition-colors p-1 rounded">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 overflow-y-auto">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-100 px-6 py-4 sticky top-0 z-10">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="document.getElementById('sidebar').classList.toggle('open')" class="md:hidden p-2 rounded-xl hover:bg-gray-100">
+            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-2 text-xs text-gray-400 mb-0.5">
+              <a href="groups.html" class="hover:text-violet-600 transition-colors">Groups</a>
+              <span>›</span>
+              <span id="breadcrumb-group" class="text-gray-600 font-medium">Loading…</span>
+            </div>
+            <h1 id="group-name" class="text-lg font-bold text-gray-900">Expenses</h1>
+            <p id="group-subtitle" class="text-xs text-gray-400"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a id="settlements-link" href="#" class="btn-secondary text-sm hidden md:inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            Settle Up
+          </a>
+          <button onclick="openModal('add-expense-modal')" class="btn-primary text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Add Expense
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Summary Bar -->
+    <div class="bg-white border-b border-gray-100 px-6 py-3">
+      <div class="flex items-center gap-6 max-w-6xl mx-auto">
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-gray-400">You owe</span>
+          <span id="you-owe" class="text-sm font-bold text-red-500">—</span>
+        </div>
+        <div class="w-px h-4 bg-gray-200"></div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-gray-400">Owed to you</span>
+          <span id="owed-to-you" class="text-sm font-bold text-emerald-600">—</span>
+        </div>
+        <div class="w-px h-4 bg-gray-200"></div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-gray-400">Net</span>
+          <span id="net-balance" class="text-sm font-bold text-gray-900">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expenses list -->
+    <div class="p-6 max-w-4xl mx-auto">
+      <div id="expenses-list" class="space-y-4"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ─── Add Expense Modal ──────────────────────────────────────────────────── -->
+<div id="add-expense-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+  <div class="modal-box bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between p-6 border-b border-gray-100 shrink-0">
+      <h3 class="font-semibold text-gray-900 text-lg">Add Expense</h3>
+      <button onclick="closeModal('add-expense-modal')" class="text-gray-400 hover:text-gray-600 p-1 rounded-lg hover:bg-gray-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Scrollable body -->
+    <div class="flex-1 overflow-y-auto p-6">
+      <form id="add-expense-form" class="space-y-4">
+
+        <!-- Title -->
+        <div>
+          <label class="form-label">Title *</label>
+          <input name="title" required class="form-input" placeholder="Airport dinner, Hotel room…"/>
+        </div>
+
+        <!-- Amount + Currency -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="form-label">Amount *</label>
+            <input name="amount" type="number" step="0.01" min="0.01" required class="form-input" placeholder="0.00"/>
+          </div>
+          <div>
+            <label class="form-label">Currency</label>
+            <select name="currency" class="form-input">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="INR">INR</option>
+              <option value="JPY">JPY</option>
+              <option value="CAD">CAD</option>
+              <option value="AUD">AUD</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category + Date -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Category</label>
+            <select name="category" class="form-input">
+              <option value="food">🍔 Food & Drinks</option>
+              <option value="transport">🚗 Transport</option>
+              <option value="accommodation">🏨 Accommodation</option>
+              <option value="entertainment">🎬 Entertainment</option>
+              <option value="shopping">🛍️ Shopping</option>
+              <option value="utilities">💡 Utilities</option>
+              <option value="medical">💊 Medical</option>
+              <option value="other">📦 Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Date *</label>
+            <input name="date" type="date" required class="form-input"/>
+          </div>
+        </div>
+
+        <!-- Paid by -->
+        <div>
+          <label class="form-label">Paid by *</label>
+          <select id="paid-by" name="paid_by" required class="form-input">
+            <option value="">Loading members…</option>
+          </select>
+        </div>
+
+        <!-- Split type -->
+        <div>
+          <label class="form-label">Split type</label>
+          <div class="grid grid-cols-5 gap-1.5">
+            <label class="split-btn">
+              <input type="radio" name="split_type" id="split-type" value="equal" checked class="sr-only peer"/>
+              <span class="block text-center py-2 px-1 rounded-xl border border-gray-200 text-xs font-medium cursor-pointer peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 hover:border-violet-300 transition-all">Equal</span>
+            </label>
+            <label class="split-btn">
+              <input type="radio" name="split_type" id="split-type" value="percentage" class="sr-only peer"/>
+              <span class="block text-center py-2 px-1 rounded-xl border border-gray-200 text-xs font-medium cursor-pointer peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 hover:border-violet-300 transition-all">%</span>
+            </label>
+            <label class="split-btn">
+              <input type="radio" name="split_type" id="split-type" value="exact" class="sr-only peer"/>
+              <span class="block text-center py-2 px-1 rounded-xl border border-gray-200 text-xs font-medium cursor-pointer peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 hover:border-violet-300 transition-all">Exact</span>
+            </label>
+            <label class="split-btn">
+              <input type="radio" name="split_type" id="split-type" value="weighted" class="sr-only peer"/>
+              <span class="block text-center py-2 px-1 rounded-xl border border-gray-200 text-xs font-medium cursor-pointer peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 hover:border-violet-300 transition-all">Shares</span>
+            </label>
+            <label class="split-btn">
+              <input type="radio" name="split_type" id="split-type" value="sponsor" class="sr-only peer"/>
+              <span class="block text-center py-2 px-1 rounded-xl border border-gray-200 text-xs font-medium cursor-pointer peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 hover:border-violet-300 transition-all">Treat</span>
+            </label>
+          </div>
+          <p class="text-xs text-gray-400 mt-1.5" id="split-hint">Split equally among all selected participants.</p>
+        </div>
+
+        <!-- Participants -->
+        <div>
+          <label class="form-label">Participants *</label>
+          <div id="participants-checkboxes" class="space-y-1 max-h-48 overflow-y-auto border border-gray-200 rounded-xl p-2"></div>
+        </div>
+
+        <!-- Weighted fields (hidden by default) -->
+        <div id="weight-fields" class="hidden">
+          <label class="form-label">Weights</label>
+          <div id="weight-inputs" class="space-y-2"></div>
+          <p class="text-xs text-gray-400 mt-1">Higher weight = larger share. e.g. 2:1 means double the share.</p>
+        </div>
+
+        <!-- Percentage fields (hidden by default) -->
+        <div id="percentage-fields" class="hidden">
+          <label class="form-label">Percentages (must total 100%)</label>
+          <div id="percentage-inputs" class="space-y-2"></div>
+          <div class="flex justify-between text-xs mt-1">
+            <span class="text-gray-400">Total: <span id="pct-total" class="font-semibold text-gray-700">0</span>%</span>
+            <span id="pct-status" class="text-gray-400"></span>
+          </div>
+        </div>
+
+        <!-- Exact fields (hidden by default) -->
+        <div id="exact-fields" class="hidden">
+          <label class="form-label">Exact amounts</label>
+          <div id="exact-inputs" class="space-y-2"></div>
+          <div class="flex justify-between text-xs mt-1">
+            <span class="text-gray-400">Total: <span id="exact-total" class="font-semibold text-gray-700">0.00</span></span>
+            <span id="exact-status" class="text-gray-400"></span>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div>
+          <label class="form-label">Note (optional)</label>
+          <input name="description" class="form-input" placeholder="Any details about this expense…"/>
+        </div>
+
+        <!-- Submit -->
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeModal('add-expense-modal')" class="btn-secondary flex-1">Cancel</button>
+          <button type="submit" class="btn-primary flex-1 justify-center">Add Expense</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/expenses.js"></script>
+<script>
+  // Set today's date as default
+  document.addEventListener('DOMContentLoaded', () => {
+    const dateInput = document.querySelector('input[name="date"]');
+    if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+
+    // Settlements link
+    const params = new URLSearchParams(window.location.search);
+    const gid    = params.get('group_id');
+    const link   = document.getElementById('settlements-link');
+    if (link && gid) { link.href = `settlements.html?group_id=${gid}`; link.classList.remove('hidden'); }
+
+    // Split type hint text
+    const hints = {
+      equal:      'Split equally among all selected participants.',
+      percentage: 'Each participant gets a custom percentage (must total 100%).',
+      exact:      'Specify the exact amount each person owes.',
+      weighted:   'Assign weights — e.g. 2:1 means one person pays twice as much.',
+      sponsor:    'You treat everyone — no debt is recorded for participants.',
+    };
+    document.querySelectorAll('input[name="split_type"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('split-hint').textContent = hints[radio.value] || '';
+        updateDynamicFields(radio.value);
+      });
+    });
+  });
+
+  function updateDynamicFields(splitType) {
+    updateSplitFields(splitType); // from expenses.js
+
+    const checked = document.querySelectorAll('input[name="participant"]:checked');
+    const members = allMembers;
+
+    if (splitType === 'weighted') {
+      document.getElementById('weight-inputs').innerHTML = Array.from(checked).map(cb => {
+        const m = members.find(m => m.user.id === cb.value);
+        const name = m ? `${m.user.first_name} ${m.user.last_name || ''}` : cb.value;
+        return `<div class="flex items-center gap-2">
+          <span class="text-sm text-gray-700 w-32 truncate">${name}</span>
+          <input type="number" name="weight_${cb.value}" value="1" min="0.1" step="0.1" class="form-input flex-1" placeholder="1"/>
+        </div>`;
+      }).join('');
+    }
+
+    if (splitType === 'percentage') {
+      const equalPct = checked.length ? (100 / checked.length).toFixed(1) : '0';
+      document.getElementById('percentage-inputs').innerHTML = Array.from(checked).map(cb => {
+        const m = members.find(m => m.user.id === cb.value);
+        const name = m ? `${m.user.first_name} ${m.user.last_name || ''}` : cb.value;
+        return `<div class="flex items-center gap-2">
+          <span class="text-sm text-gray-700 w-32 truncate">${name}</span>
+          <input type="number" name="pct_${cb.value}" value="${equalPct}" min="0.01" max="100" step="0.01" class="form-input flex-1" oninput="updatePctTotal()"/>
+          <span class="text-sm text-gray-400">%</span>
+        </div>`;
+      }).join('');
+      updatePctTotal();
+    }
+
+    if (splitType === 'exact') {
+      const amount = parseFloat(document.querySelector('input[name="amount"]')?.value || 0);
+      const share  = checked.length ? (amount / checked.length).toFixed(2) : '0.00';
+      document.getElementById('exact-inputs').innerHTML = Array.from(checked).map(cb => {
+        const m = members.find(m => m.user.id === cb.value);
+        const name = m ? `${m.user.first_name} ${m.user.last_name || ''}` : cb.value;
+        return `<div class="flex items-center gap-2">
+          <span class="text-sm text-gray-700 w-32 truncate">${name}</span>
+          <input type="number" name="exact_${cb.value}" value="${share}" min="0.01" step="0.01" class="form-input flex-1" oninput="updateExactTotal()"/>
+        </div>`;
+      }).join('');
+      updateExactTotal();
+    }
+  }
+
+  function updatePctTotal() {
+    const inputs = document.querySelectorAll('[name^="pct_"]');
+    const total  = Array.from(inputs).reduce((s, i) => s + parseFloat(i.value || 0), 0);
+    document.getElementById('pct-total').textContent = total.toFixed(1);
+    const status = document.getElementById('pct-status');
+    if (Math.abs(total - 100) < 0.1) { status.textContent = '✓ Good'; status.className = 'text-emerald-500 text-xs'; }
+    else { status.textContent = `${total > 100 ? 'Over' : 'Under'} by ${Math.abs(100 - total).toFixed(1)}%`; status.className = 'text-red-400 text-xs'; }
+  }
+
+  function updateExactTotal() {
+    const inputs = document.querySelectorAll('[name^="exact_"]');
+    const total  = Array.from(inputs).reduce((s, i) => s + parseFloat(i.value || 0), 0);
+    const expense = parseFloat(document.querySelector('input[name="amount"]')?.value || 0);
+    document.getElementById('exact-total').textContent = total.toFixed(2);
+    const status = document.getElementById('exact-status');
+    if (expense && Math.abs(total - expense) < 0.02) { status.textContent = '✓ Matches'; status.className = 'text-emerald-500 text-xs'; }
+    else if (expense) { status.textContent = `Expected ${expense.toFixed(2)}`; status.className = 'text-red-400 text-xs'; }
+  }
+</script>
+</body>
+</html>
