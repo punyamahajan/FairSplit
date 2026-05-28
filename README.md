@@ -1,4 +1,4 @@
-# 💸 FairSplit
+# 💸 FairSplit(ps. Under Construction proceed with caution!!)
 
 AI-powered smart debt settlement and fair expense splitting platform.
 
